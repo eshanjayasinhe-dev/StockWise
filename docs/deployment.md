@@ -20,16 +20,16 @@ The API blueprint uses Render's free instance for this no-cost preview. Free web
 ## 3. Deploy the frontend to Vercel
 
 1. In Vercel, import the same repository and set **Root Directory** to `frontend`.
-2. Add `NEXT_PUBLIC_API_URL=https://<render-service>.onrender.com` to the Vercel project's environment variables for Production.
+2. The frontend sends production API requests to its own `/api/*` paths. `frontend/next.config.ts` rewrites those requests to `STOCKWISE_API_ORIGIN`, which defaults to `https://stockwise-api-ahn2.onrender.com`. Set `STOCKWISE_API_ORIGIN` in Vercel only when your Render service uses a different URL.
 3. Deploy and note the final HTTPS Vercel URL (including any custom domain you configure).
 
-`NEXT_PUBLIC_API_URL` is included in the frontend build. If it changes, redeploy the frontend.
+Production requests stay on the Vercel origin so the API's HttpOnly session cookie works with browser cookie rules. In local development, `NEXT_PUBLIC_API_URL` can still point to `http://localhost:8000` or another API origin.
 
 ## 4. Connect the origins
 
 Set Render's `FRONTEND_ORIGIN` to the exact production Vercel URL, including `https://` and without a trailing slash, then redeploy the API. The backend uses this value for credentialed CORS and the root redirect. Production startup rejects a missing Mongo URI, a development/short JWT secret, or a non-HTTPS frontend origin.
 
-For a Vercel preview deployment, its URL is a different origin and will not pass the production CORS allowlist. Test through the production Vercel URL, or explicitly configure a separate preview environment rather than widening production CORS.
+Vercel preview deployments use the same-origin rewrite too, so API calls do not depend on the production CORS allowlist.
 
 ## 5. Verify the live application
 

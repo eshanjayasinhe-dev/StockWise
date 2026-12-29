@@ -17,7 +17,11 @@ export class ApiError extends Error {
   constructor(message: string, public status: number) { super(message); }
 }
 
-export const apiBase = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+// Production requests use the same-origin /api rewrite so browsers retain the
+// HttpOnly session cookie. Development can still target a local or custom API.
+export const apiBase = process.env.NODE_ENV === "production"
+  ? ""
+  : process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
