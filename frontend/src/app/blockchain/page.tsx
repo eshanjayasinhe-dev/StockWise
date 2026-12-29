@@ -1,0 +1,25 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { StatStrip } from "@/components/visuals";
+import { AppShell } from "@/components/app-shell";
+import { api } from "@/lib/api";
+import { BadgeCheck, Blocks, CopyCheck, ShieldAlert } from "lucide-react";
+
+type AuditEvent = { id: string; event_type: string; reference_id: string; event_hash: string; created_at: string; blockchain_status: string; transaction_hash?: string; block_number?: number };
+type Verification = { local_hash_valid: boolean; blockchain_status: string; blockchain_hash_valid: boolean | null };
+
+export default function BlockchainPage() {
+  const [events, setEvents] = useState<AuditEvent[]>([]);
+  const [results, setResults] = useState<Record<string, Verification>>({});
+  const [error, setError] = useState("");
+  useEffect(() => { const timer = window.setTimeout(() => { void api<AuditEvent[]>("/api/audit").then(setEvents).catch((err) => setError(err instanceof Error ? err.message : "Could not load activity records.")); }, 0); return () => window.clearTimeout(timer); }, []);
+  async function verify(id: string) { try { const result = await api<Verification>(`/api/audit/${id}/verify`, { method: "POST" }); setResults((current) => ({ ...current, [id]: result })); setError(""); } catch (err) { setError(err instanceof Error ? err.message : "Verification failed."); } }
+  return <AppShell title="Activity ledger" description="Tamper-evident records for important inventory events">
+    <StatStrip items={[["Records", events.length], ["Confirmed on chain", events.filter((e) => e.blockchain_status === "confirmed").length], ["Pending", events.filter((e) => e.blockchain_status === "pending").length]]} />
+    <div className="mb-5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-5 text-slate-600"><ShieldAlert size={15} className="mr-2 inline text-[var(--teal)]" />Event details remain in MongoDB. The blockchain stores only a hash so authorized users can verify whether a saved record changed.</div>
+    {error && <p role="alert" className="mb-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">{error}</p>}
+    <section className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white"><div className="flex items-center gap-3 border-b border-[var(--line)] px-5 py-4"><span className="rounded-xl bg-teal-50 p-2.5 text-[var(--teal)]"><Blocks size={18} /></span><div><h2 className="text-sm font-semibold text-[var(--navy)]">Inventory activity records</h2><p className="mt-1 text-xs text-[var(--muted)]">Activity is hashed when it is recorded. Blockchain submission can remain pending during network outages.</p></div></div>{events.length ? <div className="divide-y divide-[var(--line)]">{events.map((event) => { const verification = results[event.id]; return <article key={event.id} className="p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><div className="flex items-center gap-2"><h3 className="text-sm font-semibold capitalize text-[var(--navy)]">{event.event_type.replaceAll("_", " ")}</h3><span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold capitalize ${event.blockchain_status === "confirmed" ? "bg-emerald-50 text-emerald-700" : event.blockchain_status === "failed" ? "bg-red-50 text-red-700" : "bg-amber-50 text-amber-800"}`}>{event.blockchain_status}</span></div><p className="mt-1 text-xs text-[var(--muted)]">{new Date(event.created_at).toLocaleString()} · reference {event.reference_id.slice(0, 12)}</p></div><button onClick={() => void verify(event.id)} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--line)] px-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"><CopyCheck size={13} /> Verify record</button></div><p className="mt-3 break-all rounded-lg bg-slate-50 p-3 font-mono text-[10px] leading-4 text-slate-600">{event.event_hash}</p>{event.transaction_hash && <p className="mt-2 break-all text-[10px] text-[var(--muted)]">Transaction: {event.transaction_hash}{event.block_number ? ` · Block ${event.block_number}` : ""}</p>}{verification && <p className={`mt-3 inline-flex items-center gap-1.5 text-xs font-semibold ${verification.local_hash_valid && verification.blockchain_hash_valid !== false ? "text-emerald-700" : "text-red-700"}`}>{verification.local_hash_valid && verification.blockchain_hash_valid !== false ? <BadgeCheck size={15} /> : <ShieldAlert size={15} />}{verification.local_hash_valid ? verification.blockchain_hash_valid === null ? "Local record hash matches · blockchain verification not configured" : "Local and blockchain checks passed" : "Local record hash does not match"}</p>}</article>; })}</div> : !error && <div className="px-5 py-14 text-center"><Blocks size={22} className="mx-auto text-slate-400" /><p className="mt-3 text-sm font-semibold text-[var(--navy)]">No activity records yet</p><p className="mt-1 text-xs text-[var(--muted)]">Product stock additions, adjustments and sales will be recorded here.</p></div>}</section>
+  </AppShell>;
+}
+
