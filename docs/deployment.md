@@ -15,7 +15,7 @@ This project is prepared for a Vercel frontend, a Render FastAPI service, and Mo
 3. Set `MONGODB_URI` to the Atlas connection string in the service's environment settings. Keep the generated `JWT_SECRET`; it is created by the blueprint.
 4. Deploy. Check `https://<render-service>.onrender.com/api/health`. It should return `status: ok` and `mongodb: connected`.
 
-The API blueprint installs `requirements-ml.txt` because forecasting imports the machine-learning packages. That dependency set is large and may require a paid Render instance with enough build time, memory, and disk. If the host cannot build it, use a larger instance or separate forecasting as a later deployment change; do not silently remove the forecasting dependencies from this full-system deployment.
+The API blueprint uses Render's free instance for this no-cost preview. Free web services can sleep after inactivity and have limited memory and build resources. The API installs `requirements-ml.txt` because forecasting imports those packages; if this dependency set exceeds free build/runtime limits, forecasting may need a separately paid or hosted worker. Render describes free instances as suitable for previews and hobby projects, not production workloads.
 
 ## 3. Deploy the frontend to Vercel
 
