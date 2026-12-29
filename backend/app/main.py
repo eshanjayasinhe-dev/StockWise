@@ -1,4 +1,7 @@
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
+import os
+from uuid import uuid4
 
 from fastapi import FastAPI
 from fastapi import HTTPException
@@ -6,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 
 from app.core.config import get_settings
+from app.core.security import hash_password
 from app.modules.auth.routes import router as auth_router
 from app.modules.inventory.routes import router as inventory_router
 from app.modules.notifications.routes import router as notifications_router
@@ -23,9 +27,50 @@ from app.modules.categories.routes import router as categories_router
 from app.modules.purchase_orders.routes import router as purchase_orders_router
 from app.modules.suppliers.routes import router as suppliers_router
 from app.modules.workspace.routes import router as workspace_router
-from app.db.mongo import ensure_indexes, get_client
+from app.db.mongo import ensure_indexes, get_client, get_database
 
 settings = get_settings()
+
+
+def reset_accounts_and_create_owner() -> None:
+    """One-time production bootstrap, enabled only by temporary Render env vars."""
+    if os.getenv("STOCKWISE_RESET_ACCOUNTS_AND_CREATE_OWNER", "").lower() != "true":
+        return
+
+    name = os.getenv("STOCKWISE_BOOTSTRAP_OWNER_NAME", "").strip()
+    email = os.getenv("STOCKWISE_BOOTSTRAP_OWNER_EMAIL", "").strip().lower()
+    password = os.getenv("STOCKWISE_BOOTSTRAP_OWNER_PASSWORD", "")
+    if not name or not email or not password:
+        raise RuntimeError("Owner bootstrap is enabled but owner details are incomplete.")
+
+    db = get_database()
+    workspace = db.workspace.find_one({"_id": "primary"}, {"owner_user_id": 1}) or {}
+    existing = db.users.find_one(
+        {"email": email, "role": "owner", "active": True}, {"_id": 1}
+    )
+    if existing and workspace.get("owner_user_id") == existing["_id"]:
+        return
+
+    user_id = str(uuid4())
+    now = datetime.now(timezone.utc)
+    db.users.delete_many({})
+    db.users.insert_one({
+        "_id": user_id,
+        "username": f"sw_{uuid4().hex}",
+        "name": name,
+        "email": email,
+        "password_hash": hash_password(password),
+        "role": "owner",
+        "business_id": "default",
+        "active": True,
+        "created_at": now,
+        "updated_at": now,
+    })
+    db.workspace.update_one(
+        {"_id": "primary"},
+        {"$set": {"owner_user_id": user_id, "business_id": "default"}},
+        upsert=True,
+    )
 
 
 @asynccontextmanager
@@ -36,6 +81,7 @@ async def lifespan(_: FastAPI):
         except Exception:
             # The API remains available for health checks while Atlas access is fixed.
             pass
+    reset_accounts_and_create_owner()
     yield
 
 
