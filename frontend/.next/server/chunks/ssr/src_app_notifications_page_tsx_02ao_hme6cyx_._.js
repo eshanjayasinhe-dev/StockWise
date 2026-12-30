@@ -1,0 +1,3 @@
+module.exports=[88987,a=>{"use strict";let b=(0,a.i(11857).registerClientReference)(function(){throw Error("Attempted to call the default export of [project]/src/app/notifications/page.tsx from the server, but it's on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/src/app/notifications/page.tsx","default");a.s(["default",0,b])},53570,a=>{"use strict";var b=a.i(88987);a.n(b)},45281,function(a){a.n(a.i(53570))}];
+
+//# sourceMappingURL=src_app_notifications_page_tsx_02ao_hme6cyx_._.js.map

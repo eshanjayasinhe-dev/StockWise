@@ -1,0 +1,3 @@
+module.exports=[(()=>{"use strict";return[66239,a=>{var b=a.i(7997),c=a.i(94616);a.s(["default",0,function(){return(0,b.jsx)(c.AuthForm,{mode:"register"})}])},10717,a=>{let b=(0,a.i(11857).registerClientReference)(function(){throw Error("Attempted to call AuthForm() from the server but AuthForm is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/src/components/auth-form.tsx","AuthForm");a.s(["AuthForm",0,b])},94616,a=>{var b=a.i(10717);a.n(b)}]})(),33926,function(a){a.n(a.i(66239))}];
+
+//# sourceMappingURL=src_0s_o2_foi-bbv._.js.map
