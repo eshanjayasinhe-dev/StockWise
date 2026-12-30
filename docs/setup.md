@@ -32,9 +32,9 @@ Configure `POWERBI_TENANT_ID`, `POWERBI_CLIENT_ID`, `POWERBI_CLIENT_SECRET`, `PO
 
 For Power Query access to StockWise records, set `POWERBI_DATA_API_KEY` and use the backend `/api/bi/inventory` and `/api/bi/sales` routes with the `X-StockWise-Api-Key` header. The key is a backend secret. A Power BI report still needs to be authored and published in the configured workspace.
 
-## OpenAI
+## AI Support Assistant
 
-Set `OPENAI_API_KEY` and `OPENAI_MODEL` in the backend `.env`. The assistant sends the user question plus a bounded, permission-filtered business snapshot through the OpenAI Responses API. The key is not returned to the browser.
+The frontend embeds the external AI Support Assistant widget (`https://chat-bot-chi-fawn.vercel.app/embed.js`) in `frontend/src/app/layout.tsx` and also renders it on `/assistant`. No backend API key is required.
 
 ## Blockchain
 

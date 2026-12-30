@@ -17,7 +17,6 @@ from app.modules.products.routes import router as products_router
 from app.modules.reports.routes import reports_router, router as dashboard_router
 from app.modules.sales.routes import router as sales_router
 from app.modules.users.routes import router as users_router
-from app.modules.assistant.routes import router as assistant_router
 from app.modules.reports.powerbi_routes import router as powerbi_router
 from app.modules.reports.bi_routes import router as bi_router
 from app.modules.audit.routes import router as audit_router
@@ -101,7 +100,6 @@ app.include_router(notifications_router)
 app.include_router(dashboard_router)
 app.include_router(reports_router)
 app.include_router(users_router)
-app.include_router(assistant_router)
 app.include_router(powerbi_router)
 app.include_router(bi_router)
 app.include_router(audit_router)

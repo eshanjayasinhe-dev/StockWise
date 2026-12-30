@@ -36,6 +36,6 @@ Vercel preview deployments use the same-origin rewrite too, so API calls do not 
 - Open the Vercel URL and register/sign in. The first account becomes the workspace owner.
 - Check dashboard, inventory, sales, notifications, and currency selection.
 - Confirm Render logs show successful startup and MongoDB index initialization; check `/api/health` again after deployment.
-- Configure optional AI, Power BI, or blockchain secrets in Render only if those integrations are needed. Their environment variable names are listed in the root `.env.example`.
+- Configure optional Power BI or blockchain secrets in Render only if those integrations are needed. Their environment variable names are listed in the root `.env.example`.
 
 The app's session cookie is secure in production and requires HTTPS. Keep all credentials and signing keys in host secret settings, not in the repository or frontend environment variables.

@@ -9,16 +9,13 @@ flowchart LR
   API --> Inventory[Products, stock, sales and alerts]
   API --> Forecast[ARIMA / Prophet / LSTM]
   API --> BI[Power BI embed and read-only data API]
-  API --> AI[OpenAI Responses API]
   API --> Ledger[Web3.py adapter]
   Auth --> Mongo[(MongoDB Atlas)]
   Inventory --> Mongo
   Forecast --> Mongo
   BI --> Mongo
-  AI --> Mongo
   Ledger --> Mongo
   BI --> PowerBI[Microsoft Power BI]
-  AI --> OpenAI[OpenAI API]
   Ledger --> Ethereum[Ethereum-compatible network]
 ```
 
@@ -31,7 +28,6 @@ The API checks permissions and business scope. External integrations are isolate
 - `suppliers`, `purchase_orders`: supplier contacts, purchase order creation, partial/full receipts, stock movements and audit events.
 - `forecasting`, `recommendations`: historical daily sales preparation, ARIMA/Prophet/LSTM comparison, MAE/RMSE and quantity-only stock suggestions.
 - `reports`: current dashboard totals, PDF/XLSX export and Power BI token/data endpoints.
-- `assistant`: permission-filtered inventory snapshot sent to OpenAI.
 - `audit`, `blockchain`: canonical event hashing, persisted audit events, async chain submission and verification.
 
 ## Data collections
@@ -51,4 +47,4 @@ The API checks permissions and business scope. External integrations are isolate
 
 ## External service state
 
-Power BI and OpenAI credentials were not supplied. Blockchain network and deployment details were not supplied. The adapters and required environment variables are in place; those external service calls remain unconfigured until their credentials and report/contract resources exist.
+Power BI credentials were not supplied. Blockchain network and deployment details were not supplied. The adapters and required environment variables are in place; those external service calls remain unconfigured until their credentials and report/contract resources exist. The AI Support Assistant is embedded in the frontend via `https://chat-bot-chi-fawn.vercel.app/embed.js`.

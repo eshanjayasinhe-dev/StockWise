@@ -10,7 +10,6 @@ def test_required_route_groups_are_registered():
     assert "/api/sales" in paths
     assert "/api/forecasts" in paths
     assert "/api/reports/export" in paths
-    assert "/api/assistant/ask" in paths
     assert "/api/audit" in paths
     assert "/api/suppliers" in paths
     assert "/api/purchase-orders" in paths

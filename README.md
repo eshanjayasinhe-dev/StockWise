@@ -1,6 +1,6 @@
 # StockWise
 
-Smart Inventory Management System for SMEs, built with Next.js, FastAPI, MongoDB Atlas, machine learning, Power BI, OpenAI and Solidity.
+Smart Inventory Management System for SMEs, built with Next.js, FastAPI, MongoDB Atlas, machine learning, Power BI, an embedded AI support assistant and Solidity.
 
 ## Repository map
 
@@ -38,6 +38,6 @@ The repository includes a Render Blueprint for the FastAPI backend and a fronten
 
 ## Current scope and integrations
 
-Authentication, product and stock workflows, sales, low-stock alerts, supplier management, purchase orders with partial or full receipt, account management, report exports, model comparison and a Solidity hash ledger are implemented. Power BI embed requires an Entra service principal, a published Power BI report and the corresponding `.env` settings. The AI assistant requires an OpenAI API key and model. Blockchain submission requires an RPC endpoint, a deployed contract address and a signing key. Without those settings, core inventory and sales remain usable and integrations show their unavailable/pending state.
+Authentication, product and stock workflows, sales, low-stock alerts, supplier management, purchase orders with partial or full receipt, account management, report exports, model comparison and a Solidity hash ledger are implemented. Power BI embed requires an Entra service principal, a published Power BI report and the corresponding `.env` settings. The AI Support Assistant is embedded in the frontend via `https://chat-bot-chi-fawn.vercel.app/embed.js`. Blockchain submission requires an RPC endpoint, a deployed contract address and a signing key. Without those settings, core inventory and sales remain usable and integrations show their unavailable/pending state.
 
 No business data is seeded. Forecasts require at least 35 days of product sales history. See [architecture and assumptions](docs/architecture.md) and [setup details](docs/setup.md).

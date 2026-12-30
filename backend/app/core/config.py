@@ -13,8 +13,6 @@ class Settings(BaseSettings):
     jwt_secret: str = "development-only-change-this-secret"
     jwt_expire_minutes: int = 60
     frontend_origin: str = "http://localhost:3000"
-    openai_api_key: str = ""
-    openai_model: str = ""
     powerbi_tenant_id: str = ""
     powerbi_client_id: str = ""
     powerbi_client_secret: str = ""

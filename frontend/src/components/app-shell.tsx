@@ -7,7 +7,6 @@ import { Activity, Bell, Boxes, ChartNoAxesCombined, ClipboardList, LayoutDashbo
 
 import { api, ApiError, getMe, logout, User } from "@/lib/api";
 import { ThemeToggle } from "@/components/theme-provider";
-import { AssistantWidget } from "@/components/assistant-widget";
 import { CurrencySelector } from "@/components/currency-provider";
 
 const navigation = [
@@ -175,7 +174,6 @@ export function AppShell({ children, title, description }: PropsWithChildren<{ t
         </header>
         <main key={pathname} className="page-enter mx-auto max-w-[1440px] px-5 py-7 sm:px-8 sm:py-9"><div className="mb-6 sm:hidden"><h1 className="text-xl font-semibold text-[var(--navy)]">{title}</h1>{description && <p className="mt-1 text-sm text-[var(--muted)]">{description}</p>}</div>{children}</main>
       </div>
-      {pathname !== "/assistant" && <AssistantWidget userId={user.id} />}
       {notificationToast && <div role="status" aria-live="polite" className="fixed right-5 top-[82px] z-[65] w-[min(360px,calc(100vw-2.5rem))] rounded-2xl border border-amber-200 bg-[var(--surface)] p-4 shadow-xl shadow-slate-950/15 sm:right-6"><div className="flex items-start gap-3"><span className="mt-0.5 rounded-xl bg-amber-50 p-2 text-amber-700"><CircleAlert size={17}/></span><div className="min-w-0 flex-1"><p className="text-xs font-semibold text-[var(--navy)]">{notificationToast.count > 1 ? `${notificationToast.count} new low-stock alerts` : "Low-stock alert"}</p><p className="mt-1 text-xs leading-5 text-[var(--muted)]">{notificationToast.count > 1 ? "Open notifications to review the affected products." : `${notificationToast.productName}: ${notificationToast.quantity} in stock; minimum is ${notificationToast.minimum}.`}</p><Link href="/notifications" onClick={() => setNotificationToast(null)} className="mt-2 inline-flex text-xs font-semibold text-[var(--teal)] hover:underline">View notifications</Link></div><button onClick={() => setNotificationToast(null)} aria-label="Dismiss notification popup" className="grid size-7 shrink-0 place-items-center rounded-lg text-[var(--muted)] hover:bg-slate-100"><X size={15}/></button></div></div>}
     </div>
   );
